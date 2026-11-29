@@ -380,8 +380,27 @@ app.post('/api/login',wrap(async(req,res)=>{
       return res.status(400).json({error:'Email hoặc mật khẩu không hợp lệ.'});
   if(!configured()) return res.status(503).json({error:'Thiếu cấu hình Redis hoặc LOCKET_SESSION_KEY.'});
   const client=createClient();
-  try {await client.login(email.trim(),password);}
-  catch(err) {return res.status(401).json({error:'Locket từ chối đăng nhập: '+err.message});}
+try {
+    await client.login(email.trim(), password);
+} catch (err) {
+    const message = String(err?.message || '');
+
+    if (message.includes('TOO_MANY_ATTEMPTS_TRY_LATER')) {
+        return res.status(429).json({
+            error: 'Locket đang tạm giới hạn đăng nhập. Hãy thử lại sau.'
+        });
+    }
+
+    if (message.includes('INVALID_PASSWORD')) {
+        return res.status(401).json({
+            error: 'Locket từ chối thông tin đăng nhập.'
+        });
+    }
+
+    return res.status(502).json({
+        error: 'Không thể xác thực với Locket.'
+    });
+}
   const sid=crypto.randomBytes(32).toString('hex');
   await saveClient(sid,client);
   res.cookie(COOKIE,sid,cookieOptions);
