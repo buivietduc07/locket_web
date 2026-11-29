@@ -5,15 +5,342 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5efe5">
 <title>Locket Web | Khoảnh khắc của bạn</title>
-<link rel="stylesheet" href="./intro.css">
-<script>
-  window.location.replace("./login.html");
-</script>
+<!-- Font chữ đẹp từ Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5efe5;
+    --text: #1a1a1a;
+    --primary: #facc15; /* Màu vàng giống nút login của bạn */
+    --primary-hover: #eab308;
+    --card-bg: rgba(255, 255, 255, 0.6);
+    --font: 'Outfit', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* Background 5D động (Hiệu ứng chuyển động) */
+  .bg-animation {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #fffbf0 0%, #f5efe5 100%);
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: float 10s infinite ease-in-out alternate;
+  }
+  .orb-1 {
+    width: 400px; height: 400px;
+    background: rgba(250, 204, 21, 0.4); /* Vàng */
+    top: -10%; left: -10%;
+    animation-delay: 0s;
+  }
+  .orb-2 {
+    width: 500px; height: 500px;
+    background: rgba(168, 85, 247, 0.2); /* Tím */
+    bottom: -20%; right: -10%;
+    animation-delay: -5s;
+  }
+  .orb-3 {
+    width: 300px; height: 300px;
+    background: rgba(56, 189, 248, 0.2); /* Xanh nhạt */
+    top: 40%; left: 40%;
+    animation-delay: -2s;
+  }
+
+  @keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(30px, 50px) scale(1.1); }
+  }
+
+  /* Navbar */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    position: relative;
+    z-index: 10;
+  }
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .logo span { color: var(--primary-hover); }
+  .logo-icon {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--primary), #f59e0b);
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 10px rgba(250, 204, 21, 0.4);
+  }
+
+  /* Nút Đăng Nhập trên Header */
+  .btn-login-header {
+    background: white;
+    color: var(--text);
+    text-decoration: none;
+    padding: 0.6rem 1.5rem;
+    border-radius: 99px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+  .btn-login-header:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    background: var(--primary);
+  }
+
+  /* Main Content */
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 5%;
+    position: relative;
+    z-index: 10;
+  }
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    max-width: 1200px;
+    width: 100%;
+  }
+  .hero-text { flex: 1; }
+  
+  .hero-text h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    letter-spacing: -1px;
+    animation: fadeUp 0.8s ease-out;
+  }
+  .hero-text h1 span {
+    color: var(--primary-hover);
+    display: block;
+  }
+  .hero-text p {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 2rem;
+    max-width: 500px;
+    line-height: 1.6;
+    animation: fadeUp 0.8s ease-out 0.1s backwards;
+  }
+
+  /* Nút Đăng Nhập Chính */
+  .btn-main {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary);
+    color: #000;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 1rem 2.5rem;
+    border-radius: 99px;
+    box-shadow: 0 10px 25px rgba(250, 204, 21, 0.4);
+    transition: all 0.3s ease;
+    animation: fadeUp 0.8s ease-out 0.2s backwards;
+  }
+  .btn-main:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(250, 204, 21, 0.6);
+    background: var(--primary-hover);
+  }
+
+  /* Ảnh 5D (Mockup Điện Thoại) */
+  .hero-visual {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px; /* Tạo không gian 3D/5D */
+    animation: fadeUp 1s ease-out 0.3s backwards;
+  }
+  .phone-mockup {
+    width: 320px;
+    height: 640px;
+    background: #111;
+    border-radius: 40px;
+    padding: 12px;
+    box-shadow: 
+      -20px 20px 60px rgba(0,0,0,0.15),
+      inset 0 0 0 2px #333,
+      inset 0 0 0 6px #000;
+    transform: rotateY(-15deg) rotateX(5deg);
+    transition: transform 0.5s ease;
+    position: relative;
+    transform-style: preserve-3d;
+  }
+  .phone-mockup:hover {
+    transform: rotateY(0deg) rotateX(0deg) scale(1.05);
+  }
+  .phone-screen {
+    width: 100%; height: 100%;
+    background: linear-gradient(180deg, #fffbf0, #f5efe5);
+    border-radius: 30px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+  /* Giả lập UI Locket bên trong đt */
+  .phone-camera {
+    width: 100px; height: 100px;
+    background: var(--primary);
+    border-radius: 50%;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 20px rgba(250, 204, 21, 0.4);
+  }
+  .phone-text {
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 5px;
+  }
+  .phone-sub {
+    font-size: 0.8rem;
+    color: #777;
+  }
+
+  /* Hiệu ứng tag nổi */
+  .tag-float {
+    position: absolute;
+    background: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: floatTag 4s infinite ease-in-out alternate;
+  }
+  .tag-float.t1 {
+    top: 15%; left: -60px;
+    animation-delay: 0s;
+  }
+  .tag-float.t2 {
+    bottom: 20%; right: -40px;
+    animation-delay: 1s;
+  }
+  .tag-icon { color: var(--primary-hover); }
+
+  @keyframes floatTag {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-15px); }
+  }
+  
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero {
+      flex-direction: column;
+      text-align: center;
+      gap: 3rem;
+    }
+    .hero-text h1 { font-size: 2.8rem; }
+    .hero-text p { margin: 0 auto 2rem auto; }
+    .hero-visual { perspective: none; }
+    .phone-mockup {
+      transform: none;
+      width: 280px; height: 560px;
+    }
+    .tag-float.t1 { left: -10px; }
+    .tag-float.t2 { right: -10px; }
+  }
+</style>
 </head>
 <body>
-<div class="wrap">
-<header><a class="brand" href="./">Locket<span> Web</span></a><a class="nav" href="https://locket.camera/">Mở Locket</a></header>
-<main><section class="hero"><div class="copy"><div class="eyebrow">Gần nhau hơn qua từng khoảnh khắc</div><h1>Khoảnh khắc<span>của bạn.</span></h1><p class="desc">Lưu giữ những điều giản dị, chia sẻ ảnh và video với bạn bè. Khám phá Locket Web ngay trên trình duyệt, từ điện thoại đến máy tính.</p><a class="cta" href="https://locket.camera/">Mở Locket</a><p class="note">Trang giới thiệu độc lập, không yêu cầu nhập mật khẩu. Nút Mở Locket dẫn đến website chính thức.</p></div><div class="stage" aria-hidden="true"><div class="halo"></div><div class="tilt"><div class="float"><div class="mock"><div class="mockhead">Locket <small>YOUR MOMENTS</small></div><div class="lens"><strong>Every moment.</strong></div><div class="shutter"></div></div><div class="tag one">Khoảnh khắc mỗi ngày</div><div class="tag two">Gần hơn, dù ở xa.</div></div></div></div></section>
-<section class="features" aria-label="Giới thiệu tính năng"><article class="feature"><b>Ảnh &amp; video</b><p>Ghi lại những khoảnh khắc đáng nhớ và chia sẻ cùng bạn bè.</p></article><article class="feature"><b>Kết nối bạn bè</b><p>Khám phá những câu chuyện đời thường từ những người bạn quan tâm.</p></article><article class="feature"><b>Mọi thiết bị</b><p>Giao diện thích ứng với điện thoại, máy tính bảng và máy tính.</p></article></section></main><footer><span>Locket Web · Khoảnh khắc của bạn</span><span>Independent web project</span></footer></div>
-<script src="./intro.js" defer></script>
-</body></html>
+
+  <!-- Background 5D động -->
+  <div class="bg-animation">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="logo">
+      <div class="logo-icon">✦</div>
+      Locket<span>Web</span>
+    </a>
+    <!-- Nút này sẽ dẫn tới login.html -->
+    <a href="login.html" class="btn-login-header">Đăng nhập</a>
+  </header>
+
+  <!-- Main -->
+  <main>
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Khoảnh khắc<span>của bạn.</span></h1>
+        <p>Lưu giữ những điều giản dị, chia sẻ ảnh và video với bạn bè. Trải nghiệm Locket ngay trên trình duyệt với giao diện mượt mà.</p>
+        
+        <!-- Nút này cũng dẫn tới login.html -->
+        <a href="login.html" class="btn-main">Đăng nhập ngay</a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <div class="phone-camera"></div>
+            <div class="phone-text">Every moment.</div>
+            <div class="phone-sub">Locket Web</div>
+          </div>
+        </div>
+        
+        <!-- Các tag nổi 5D -->
+        <div class="tag-float t1">
+          <span class="tag-icon">✨</span> Khoảnh khắc mỗi ngày
+        </div>
+        <div class="tag-float t2">
+          <span class="tag-icon">💛</span> Gần hơn, dù ở xa.
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
